@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Café Maré Alta – Menu</title>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F8F7;--ink:#12303F;--muted:#5B7380;--line:#B3C6CD;--accent:#2F63B5;--chip:#E3ECEE;--on-accent:#fff;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0D1C26;--ink:#E7EFF1;--muted:#93A9B3;--line:#34505F;--accent:#8DB3F0;--chip:#16303E;--on-accent:#0D1C26;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0D1C26;--ink:#E7EFF1;--muted:#93A9B3;--line:#34505F;--accent:#8DB3F0;--chip:#16303E;--on-accent:#0D1C26;
+  color-scheme:dark;
+}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.45}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.tiles{height:30px;opacity:.55;border-bottom:1px solid var(--line);
+  background-image:radial-gradient(circle at center,var(--accent) 0 2.5px,transparent 3px),
+  linear-gradient(45deg,transparent 45%,var(--accent) 45% 55%,transparent 55%),
+  linear-gradient(-45deg,transparent 45%,var(--accent) 45% 55%,transparent 55%);
+  background-size:30px 30px}
+header{max-width:560px;margin:0 auto;padding:28px 20px 18px}
+h1{font-family:"Young Serif",Georgia,serif;font-weight:400;font-size:2.4rem;line-height:1.05;margin:0 0 6px}
+.place{margin:0;color:var(--muted)}
+.lang{position:relative;display:inline-block;margin-top:16px}
+#langBtn{border:1px solid var(--line);border-radius:999px;padding:7px 16px 7px 18px}
+#langBtn::after{content:'';display:inline-block;width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);margin-left:10px}
+.lang button{font:inherit;font-weight:600;font-size:.9rem;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.langmenu{position:absolute;left:0;top:calc(100% + 6px);z-index:30;min-width:180px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px;display:flex;flex-direction:column;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.langmenu[hidden]{display:none}
+.langmenu button{text-align:left;padding:10px 12px;border-radius:8px;display:flex;gap:12px}
+.langmenu button b{width:24px}
+.langmenu button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+nav ul{max-width:560px;margin:0 auto;padding:10px 20px;list-style:none;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+nav a{display:block;white-space:nowrap;text-decoration:none;color:var(--ink);background:var(--chip);padding:7px 14px;border-radius:999px;font-size:.92rem;font-weight:500}
+nav a.on{background:var(--accent);color:var(--on-accent)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+main{max-width:560px;margin:0 auto;padding:8px 20px 40px}
+section{padding-top:26px}
+h2{font-family:"Young Serif",Georgia,serif;font-weight:400;font-size:1.6rem;margin:0 0 12px}
+.item{padding:9px 0}
+.row{display:flex;align-items:baseline;gap:8px}
+.name{font-weight:600}
+.dots{flex:1;border-bottom:2px dotted var(--line);min-width:16px;transform:translateY(-4px)}
+.price{font-variant-numeric:tabular-nums;font-weight:600}
+.desc{margin:2px 0 0;color:var(--muted);font-size:.93rem}
+.promo .deal{border-left:4px solid var(--accent);background:var(--chip);border-radius:0 10px 10px 0;padding:10px 14px;margin:0 0 10px}
+.promo .when{margin:4px 0 0;font-size:.85rem;font-weight:600;color:var(--accent)}
+.promo .deal.today .desc{color:var(--accent);font-weight:600}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 16px}
+.social{display:flex;gap:10px}
+.social a{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--chip);color:var(--ink);border:1px solid var(--line)}
+.social a:hover{background:var(--accent);color:var(--on-accent)}
+.ph{display:block;width:100%;max-height:170px;object-fit:cover;border-radius:10px;margin:0 0 8px}
+.contact{text-align:right;font-size:.85rem;line-height:1.3;min-width:0;overflow-wrap:anywhere}
+.contact a{display:block;padding:4px 0;color:var(--ink);text-decoration:none;font-weight:500}
+.contact a:hover{color:var(--accent)}
+footer{max-width:560px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:.9rem}
+footer p{margin:0 0 6px}
+</style>
+</head>
+<body>
+<div class="tiles" aria-hidden="true"></div>
+<header>
+  <h1>Café Maré Alta</h1>
+  <p class="place">Figueira da Foz</p>
+  <div class="lang">
+    <button type="button" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-label="Idioma / Language">PT</button>
+    <div class="langmenu" id="langMenu" hidden>
+    <button type="button" data-l="pt" aria-pressed="true"><b>PT</b>Português</button>
+    <button type="button" data-l="en" aria-pressed="false"><b>EN</b>English</button>
+    <button type="button" data-l="es" aria-pressed="false"><b>ES</b>Español</button>
+    <button type="button" data-l="fr" aria-pressed="false"><b>FR</b>Français</button>
+    </div>
+  </div>
+</header>
+<nav><ul id="nav"></ul></nav>
+<main id="menu"></main>
+<footer>
+  <div class="bar">
+    <div class="social" id="social"></div>
+    <div class="contact" id="contact"></div>
+  </div>
+  <p id="allergy"></p>
+  <p id="demo"></p>
+</footer>
+<script>
+var DATA=[
+ {id:"cafes",pt:"Cafés",en:"Coffee",items:[
+  {pt:"Café (bica)",en:"Espresso",p:"0,80"},
+  {pt:"Galão",en:"Milky coffee in a tall glass",p:"1,60"},
+  {pt:"Meia de leite",en:"Half coffee, half milk",p:"1,70"},
+  {pt:"Cappuccino",en:"Cappuccino",p:"2,20"},
+  {pt:"Chá",en:"Tea",p:"1,60"}]},
+ {id:"comer",pt:"Para comer",en:"To eat",items:[
+  {pt:"Pastel de nata",en:"Custard tart",p:"1,30"},
+  {pt:"Torrada com manteiga",en:"Buttered toast",p:"1,80"},
+  {pt:"Tosta mista",en:"Ham and cheese toastie",p:"3,20"},
+  {pt:"Prego no pão",en:"Steak sandwich",p:"5,50"},
+  {pt:"Sopa do dia",en:"Soup of the day",p:"2,50"}]},
+ {id:"petiscos",pt:"Petiscos",en:"Snacks",items:[
+  {pt:"Tremoços",en:"Lupin beans",p:"2,00"},
+  {pt:"Bifana",en:"Pork sandwich",p:"3,50"},
+  {pt:"Pastel de bacalhau",en:"Salt cod fritter",p:"1,80"},
+  {pt:"Amêijoas à Bulhão Pato",en:"Clams in garlic and coriander",p:"9,50"},
+  {pt:"Gelado (bola)",en:"Ice cream (scoop)",p:"1,50"}]},
+ {id:"almoco",pt:"Almoço",en:"Lunch",items:[
+  {pt:"Dourada grelhada",en:"Grilled sea bream",dpt:"Com batata cozida e legumes",den:"With boiled potatoes and vegetables",p:"12,50"},
+  {pt:"Bitoque",en:"Steak with fried egg",dpt:"Com batata frita e arroz",den:"With chips and rice",p:"9,50"},
+  {pt:"Salada de atum e grão",en:"Tuna and chickpea salad",p:"8,00"},
+  {pt:"Legumes salteados",en:"Sautéed vegetables",dpt:"Com arroz (vegetariano)",den:"With rice (vegetarian)",p:"7,50"}]},
+ {id:"doces",pt:"Doces",en:"Desserts",items:[
+  {pt:"Mousse de chocolate",en:"Chocolate mousse",p:"3,00"},
+  {pt:"Bolo de bolacha",en:"Biscuit cake",p:"3,20"},
+  {pt:"Arroz doce",en:"Rice pudding",p:"2,80"},
+  {pt:"Salada de fruta",en:"Fruit salad",p:"3,00"}]},
+ {id:"bebidas",pt:"Bebidas",en:"Drinks",items:[
+  {pt:"Sumo de laranja natural",en:"Fresh orange juice",p:"3,00"},
+  {pt:"Água 0,5 L",en:"Water 0.5 L",p:"1,00"},
+  {pt:"Refrigerante",en:"Soft drink",p:"1,80"},
+  {pt:"Cerveja (imperial)",en:"Draught beer",p:"1,60"},
+  {pt:"Vinho verde (copo)",en:"Vinho verde (glass)",p:"2,50"}]}
+];
+var TXT={
+ pt:{allergy:"Informe-nos sobre alergias ou intolerâncias.",demo:"Menu de exemplo com preços fictícios.",promo:"Promoções",dish:"Prato do dia, só hoje"},
+ en:{allergy:"Tell us about any allergies or intolerances.",demo:"Sample menu with fictional prices.",promo:"Offers",dish:"Dish of the day, today only"},
+ es:{allergy:"Díganos si tiene alergias o intolerancias.",demo:"Menú de ejemplo con precios ficticios.",promo:"Promociones",dish:"Plato del día, solo hoy"},
+ fr:{allergy:"Dites-nous si vous avez des allergies ou des intolérances.",demo:"Menu d’exemple avec des prix fictifs.",promo:"Offres",dish:"Plat du jour, aujourd’hui seulement"}
+};
+var VENUE={instagram:'https://www.instagram.com/',facebook:'https://www.facebook.com/',whatsapp:'https://wa.me/'};
+var LABEL={instagram:'Instagram',facebook:'Facebook',whatsapp:'WhatsApp'};
+var ICONS={
+ instagram:`<svg viewBox='0 0 24 24' width='22' height='22' fill='none' stroke='currentColor' stroke-width='1.8' aria-hidden='true'><rect x='3' y='3' width='18' height='18' rx='5'/><circle cx='12' cy='12' r='4'/><circle cx='17.5' cy='6.5' r='1' fill='currentColor' stroke='none'/></svg>`,
+ facebook:`<svg viewBox='0 0 24 24' width='22' height='22' fill='currentColor' aria-hidden='true'><path d='M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8z'/></svg>`,
+ whatsapp:`<svg viewBox='0 0 24 24' width='22' height='22' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linejoin='round' aria-hidden='true'><path d='M3 21l1.6-4.6A8.5 8.5 0 1 1 8 19.6L3 21z'/><path d='M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2L9 8.5z'/></svg>`
+};
+var CONTACT={email:'geral@marealta.example',phone:'+351 000 000 000'};
+function contactHtml(){
+  var h='';
+  if(CONTACT.email)h+=`<a href='mailto:${CONTACT.email}'>${CONTACT.email}</a>`;
+  if(CONTACT.phone)h+=`<a href='tel:${CONTACT.phone.split(' ').join('')}'>${CONTACT.phone}</a>`;
+  return h;
+}
+function socialHtml(){
+  var h='';
+  ['instagram','facebook','whatsapp'].forEach(function(k){
+    if(VENUE[k])h+=`<a href='${VENUE[k]}' target='_blank' rel='noopener' aria-label='${LABEL[k]}'>${ICONS[k]}</a>`;
+  });
+  return h;
+}
+var TR={
+ es:{'Cafés':'Cafés','Para comer':'Para comer','Petiscos':'Tapas','Almoço':'Almuerzo','Doces':'Postres','Bebidas':'Bebidas','Café (bica)':'Café solo (bica)','Galão':'Café con leche en vaso alto','Meia de leite':'Mitad café, mitad leche','Chá':'Té','Pastel de nata':'Pastel de nata (tartaleta de crema)','Torrada com manteiga':'Tostada con mantequilla','Tosta mista':'Sándwich mixto de jamón y queso','Prego no pão':'Bocadillo de filete','Sopa do dia':'Sopa del día','Tremoços':'Altramuces','Bifana':'Bocadillo de cerdo','Pastel de bacalhau':'Buñuelo de bacalao','Amêijoas à Bulhão Pato':'Almejas al ajo y cilantro','Gelado (bola)':'Helado (bola)','Dourada grelhada':'Dorada a la parrilla','Com batata cozida e legumes':'Con patata cocida y verduras','Bitoque':'Filete con huevo frito','Com batata frita e arroz':'Con patatas fritas y arroz','Salada de atum e grão':'Ensalada de atún y garbanzos','Legumes salteados':'Verduras salteadas','Com arroz (vegetariano)':'Con arroz (vegetariano)','Mousse de chocolate':'Mousse de chocolate','Bolo de bolacha':'Tarta de galletas','Arroz doce':'Arroz con leche','Salada de fruta':'Macedonia de frutas','Sumo de laranja natural':'Zumo de naranja natural','Água 0,5 L':'Agua 0,5 L','Refrigerante':'Refresco','Cerveja (imperial)':'Cerveza de barril','Vinho verde (copo)':'Vinho verde (copa)','Bacalhau à Brás':'Bacalao a la Brás (con huevo y patata paja)','Frango no churrasco':'Pollo a la brasa','Massada de peixe':'Guiso de pescado con pasta','Bitoque da casa':'Filete de la casa con huevo frito','Arroz de pato':'Arroz de pato','Feijoada à portuguesa':'Feijoada portuguesa (guiso de alubias)','Menu do dia':'Menú del día','Sopa, prato do dia, bebida e café':'Sopa, plato del día, bebida y café','Seg–Sex, 12h–15h':'Lun–Vie, 12:00–15:00','Imperial e tremoços':'Cerveza de barril y altramuces','Todos os dias, 17h–19h':'Todos los días, 17:00–19:00','Gelado e café':'Helado y café','Uma bola de gelado e um café':'Una bola de helado y un café','Fins de semana':'Fines de semana'},
+ fr:{'Cafés':'Cafés','Para comer':'À manger','Petiscos':'Petits plats','Almoço':'Déjeuner','Doces':'Desserts','Bebidas':'Boissons','Café (bica)':'Expresso (bica)','Galão':'Café au lait en grand verre','Meia de leite':'Moitié café, moitié lait','Chá':'Thé','Pastel de nata':'Pastel de nata (tartelette à la crème)','Torrada com manteiga':'Tartine beurrée','Tosta mista':'Croque jambon et fromage','Prego no pão':'Sandwich au steak','Sopa do dia':'Soupe du jour','Tremoços':'Lupins','Bifana':'Sandwich au porc','Pastel de bacalhau':'Beignet de morue','Amêijoas à Bulhão Pato':'Palourdes à l’ail et à la coriandre','Gelado (bola)':'Glace (boule)','Dourada grelhada':'Dorade grillée','Com batata cozida e legumes':'Avec pommes de terre bouillies et légumes','Bitoque':'Steak à l’œuf','Com batata frita e arroz':'Avec frites et riz','Salada de atum e grão':'Salade de thon et pois chiches','Legumes salteados':'Légumes sautés','Com arroz (vegetariano)':'Avec du riz (végétarien)','Mousse de chocolate':'Mousse au chocolat','Bolo de bolacha':'Gâteau aux biscuits','Arroz doce':'Riz au lait','Salada de fruta':'Salade de fruits','Sumo de laranja natural':'Jus d’orange pressé','Água 0,5 L':'Eau 0,5 L','Refrigerante':'Boisson gazeuse','Cerveja (imperial)':'Bière pression','Vinho verde (copo)':'Vinho verde (verre)','Bacalhau à Brás':'Morue à la Brás (œufs et pommes paille)','Frango no churrasco':'Poulet grillé','Massada de peixe':'Ragoût de poisson aux pâtes','Bitoque da casa':'Steak maison à l’œuf','Arroz de pato':'Riz au canard','Feijoada à portuguesa':'Feijoada portugaise','Menu do dia':'Menu du jour','Sopa, prato do dia, bebida e café':'Soupe, plat du jour, boisson et café','Seg–Sex, 12h–15h':'Lun–Ven, 12h–15h','Imperial e tremoços':'Bière pression et lupins','Todos os dias, 17h–19h':'Tous les jours, 17h–19h','Gelado e café':'Glace et café','Uma bola de gelado e um café':'Une boule de glace et un café','Fins de semana':'Week-ends'}
+};
+function closeMenu(){var m=document.getElementById('langMenu');if(m){m.hidden=true;document.getElementById('langBtn').setAttribute('aria-expanded','false');}}
+function toggleMenu(){var m=document.getElementById('langMenu');var o=m.hidden;m.hidden=!o;document.getElementById('langBtn').setAttribute('aria-expanded',o?'true':'false');}
+document.addEventListener('click',function(e){if(!e.target.closest('.lang'))closeMenu();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu();});
+function tr(pt,en){
+  if(lang==='pt')return pt;
+  if(lang==='en')return en;
+  var m=TR[lang];
+  return (m&&m[pt])||en;
+}
+var DAILY=[
+ {pt:"Bacalhau à Brás",en:"Shredded salt cod with eggs and potato",p:"10,50"},
+ {pt:"Frango no churrasco",en:"Grilled chicken",p:"8,50"},
+ {pt:"Massada de peixe",en:"Fish and pasta stew",p:"11,50"},
+ {pt:"Bitoque da casa",en:"House steak with fried egg",p:"9,00"},
+ {pt:"Arroz de pato",en:"Duck rice",p:"10,00"},
+ {pt:"Dourada grelhada",en:"Grilled sea bream",p:"12,50"},
+ {pt:"Feijoada à portuguesa",en:"Portuguese bean stew",p:"10,50"}
+];
+var PROMOS=[
+ {pt:"Menu do dia",en:"Set lunch",dpt:"Sopa, prato do dia, bebida e café",den:"Soup, dish of the day, drink and coffee",wpt:"Seg–Sex, 12h–15h",wen:"Mon–Fri, 12–3 pm",p:"9,50"},
+ {pt:"Happy hour",en:"Happy hour",dpt:"Imperial e tremoços",den:"Draught beer and lupin beans",wpt:"Todos os dias, 17h–19h",wen:"Every day, 5–7 pm",p:"2,00"},
+ {pt:"Gelado e café",en:"Ice cream and coffee",dpt:"Uma bola de gelado e um café",den:"One scoop of ice cream and a coffee",wpt:"Fins de semana",wen:"Weekends",p:"3,50"}
+];
+function promoHtml(){
+  var d=DAILY[new Date().getDay()];
+  var h='<section id="promos" class="promo"><h2>'+TXT[lang].promo+'</h2>';
+  h+='<div class="deal today"><div class="row"><span class="name">'+tr(d.pt,d.en)+'</span><span class="dots"></span><span class="price">'+d.p+' €</span></div><p class="desc">'+TXT[lang].dish+'</p></div>';
+  PROMOS.forEach(function(x){
+    h+='<div class="deal"><div class="row"><span class="name">'+tr(x.pt,x.en)+'</span><span class="dots"></span><span class="price">'+x.p+' €</span></div><p class="desc">'+tr(x.dpt,x.den)+'</p><p class="when">'+tr(x.wpt,x.wen)+'</p></div>';
+  });
+  return h+'</section>';
+}
+var lang="pt";
+try{var s=localStorage.getItem("lang");if(s==="pt"||s==="en"||s==="es"||s==="fr")lang=s;}catch(e){}
+else_init();
+function else_init(){
+  if(!(function(){try{return localStorage.getItem('lang')}catch(e){return null}})()){var nl=(navigator.language||'').slice(0,2).toLowerCase();if(nl==='en'||nl==='es'||nl==='fr')lang=nl;}
+}
+function render(){
+  document.documentElement.lang=lang;
+  var nav='<li><a href="#promos" data-id="promos">'+TXT[lang].promo+'</a></li>',html=promoHtml();
+  DATA.forEach(function(c){
+    nav+='<li><a href="#'+c.id+'" data-id="'+c.id+'">'+tr(c.pt,c.en)+'</a></li>';
+    html+='<section id="'+c.id+'"><h2>'+tr(c.pt,c.en)+'</h2>';
+    c.items.forEach(function(i){
+      var d=i.dpt?tr(i.dpt,i.den):'';
+      html+='<div class="item">'+(i.img?'<img class="ph" src="'+i.img+'" alt="" loading="lazy">':'')+'<div class="row"><span class="name">'+tr(i.pt,i.en)+'</span><span class="dots"></span><span class="price">'+i.p+' €</span></div>'+(d?'<p class="desc">'+d+'</p>':'')+'</div>';
+    });
+    html+='</section>';
+  });
+  document.getElementById("nav").innerHTML=nav;
+  document.getElementById("menu").innerHTML=html;
+  closeMenu();document.getElementById('langBtn').textContent=lang.toUpperCase();document.getElementById('contact').innerHTML=contactHtml();document.getElementById('social').innerHTML=socialHtml();
+  document.getElementById("allergy").textContent=TXT[lang].allergy;
+  document.getElementById("demo").textContent=TXT[lang].demo;
+  document.querySelectorAll(".langmenu button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===lang)});
+  watch();
+}
+function watch(){
+  if(!("IntersectionObserver" in window))return;
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        document.querySelectorAll("nav a").forEach(function(a){a.classList.toggle("on",a.dataset.id===e.target.id)});
+      }
+    });
+  },{rootMargin:"-25% 0px -65% 0px"});
+  document.querySelectorAll("section").forEach(function(s){io.observe(s)});
+}
+document.querySelector(".lang").addEventListener("click",function(e){
+  var bt=e.target.closest&&e.target.closest('button');if(bt&&bt.id==='langBtn'){toggleMenu();return;}var l=bt&&bt.dataset.l;
+  if(!l)return;
+  lang=l;
+  try{localStorage.setItem("lang",l)}catch(x){}
+  render();
+});
+render();
+</script>
+</body>
+</html>
