@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Café Maré Alta – Menu</title>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F8F7;--ink:#12303F;--muted:#5B7380;--line:#B3C6CD;--accent:#2F63B5;--chip:#E3ECEE;--on-accent:#fff;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0D1C26;--ink:#E7EFF1;--muted:#93A9B3;--line:#34505F;--accent:#8DB3F0;--chip:#16303E;--on-accent:#0D1C26;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0D1C26;--ink:#E7EFF1;--muted:#93A9B3;--line:#34505F;--accent:#8DB3F0;--chip:#16303E;--on-accent:#0D1C26;
+  color-scheme:dark;
+}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.45}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.tiles{height:30px;opacity:.55;border-bottom:1px solid var(--line);
+  background-image:radial-gradient(circle at center,var(--accent) 0 2.5px,transparent 3px),
+  linear-gradient(45deg,transparent 45%,var(--accent) 45% 55%,transparent 55%),
+  linear-gradient(-45deg,transparent 45%,var(--accent) 45% 55%,transparent 55%);
+  background-size:30px 30px}
+header{max-width:560px;margin:0 auto;padding:28px 20px 18px}
+h1{font-family:"Young Serif",Georgia,serif;font-weight:400;font-size:2.4rem;line-height:1.05;margin:0 0 6px}
+.place{margin:0;color:var(--muted)}
+.lang{display:inline-flex;margin-top:16px;border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{font:inherit;font-weight:600;font-size:.9rem;border:0;background:transparent;color:var(--ink);padding:6px 16px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+nav ul{max-width:560px;margin:0 auto;padding:10px 20px;list-style:none;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+nav a{display:block;white-space:nowrap;text-decoration:none;color:var(--ink);background:var(--chip);padding:7px 14px;border-radius:999px;font-size:.92rem;font-weight:500}
+nav a.on{background:var(--accent);color:var(--on-accent)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+main{max-width:560px;margin:0 auto;padding:8px 20px 40px}
+section{padding-top:26px}
+h2{font-family:"Young Serif",Georgia,serif;font-weight:400;font-size:1.6rem;margin:0 0 12px}
+.item{padding:9px 0}
+.row{display:flex;align-items:baseline;gap:8px}
+.name{font-weight:600}
+.dots{flex:1;border-bottom:2px dotted var(--line);min-width:16px;transform:translateY(-4px)}
+.price{font-variant-numeric:tabular-nums;font-weight:600}
+.desc{margin:2px 0 0;color:var(--muted);font-size:.93rem}
+footer{max-width:560px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:.9rem}
+footer p{margin:0 0 6px}
+</style>
+</head>
+<body>
+<div class="tiles" aria-hidden="true"></div>
+<header>
+  <h1>Café Maré Alta</h1>
+  <p class="place">Figueira da Foz</p>
+  <div class="lang" role="group" aria-label="Idioma / Language">
+    <button type="button" data-l="pt" aria-pressed="true">PT</button>
+    <button type="button" data-l="en" aria-pressed="false">EN</button>
+  </div>
+</header>
+<nav><ul id="nav"></ul></nav>
+<main id="menu"></main>
+<footer>
+  <p id="allergy"></p>
+  <p id="demo"></p>
+</footer>
+<script>
+var DATA=[
+ {id:"cafes",pt:"Cafés",en:"Coffee",items:[
+  {pt:"Café (bica)",en:"Espresso",p:"0,80"},
+  {pt:"Galão",en:"Milky coffee in a tall glass",p:"1,60"},
+  {pt:"Meia de leite",en:"Half coffee, half milk",p:"1,70"},
+  {pt:"Cappuccino",en:"Cappuccino",p:"2,20"},
+  {pt:"Chá",en:"Tea",p:"1,60"}]},
+ {id:"comer",pt:"Para comer",en:"To eat",items:[
+  {pt:"Pastel de nata",en:"Custard tart",p:"1,30"},
+  {pt:"Torrada com manteiga",en:"Buttered toast",p:"1,80"},
+  {pt:"Tosta mista",en:"Ham and cheese toastie",p:"3,20"},
+  {pt:"Prego no pão",en:"Steak sandwich",p:"5,50"},
+  {pt:"Sopa do dia",en:"Soup of the day",p:"2,50"}]},
+ {id:"almoco",pt:"Almoço",en:"Lunch",items:[
+  {pt:"Dourada grelhada",en:"Grilled sea bream",dpt:"Com batata cozida e legumes",den:"With boiled potatoes and vegetables",p:"12,50"},
+  {pt:"Bitoque",en:"Steak with fried egg",dpt:"Com batata frita e arroz",den:"With chips and rice",p:"9,50"},
+  {pt:"Salada de atum e grão",en:"Tuna and chickpea salad",p:"8,00"},
+  {pt:"Legumes salteados",en:"Sautéed vegetables",dpt:"Com arroz (vegetariano)",den:"With rice (vegetarian)",p:"7,50"}]},
+ {id:"doces",pt:"Doces",en:"Desserts",items:[
+  {pt:"Mousse de chocolate",en:"Chocolate mousse",p:"3,00"},
+  {pt:"Bolo de bolacha",en:"Biscuit cake",p:"3,20"},
+  {pt:"Arroz doce",en:"Rice pudding",p:"2,80"},
+  {pt:"Salada de fruta",en:"Fruit salad",p:"3,00"}]},
+ {id:"bebidas",pt:"Bebidas",en:"Drinks",items:[
+  {pt:"Sumo de laranja natural",en:"Fresh orange juice",p:"3,00"},
+  {pt:"Água 0,5 L",en:"Water 0.5 L",p:"1,00"},
+  {pt:"Refrigerante",en:"Soft drink",p:"1,80"},
+  {pt:"Cerveja (imperial)",en:"Draught beer",p:"1,60"},
+  {pt:"Vinho verde (copo)",en:"Vinho verde (glass)",p:"2,50"}]}
+];
+var TXT={
+ pt:{allergy:"Informe-nos sobre alergias ou intolerâncias.",demo:"Menu de exemplo com preços fictícios."},
+ en:{allergy:"Tell us about any allergies or intolerances.",demo:"Sample menu with fictional prices."}
+};
+var lang="pt";
+try{var s=localStorage.getItem("lang");if(s==="pt"||s==="en")lang=s;}catch(e){}
+else_init();
+function else_init(){
+  if(lang==="pt"&&!(function(){try{return localStorage.getItem("lang")}catch(e){return null}})()&&/^en/i.test(navigator.language||""))lang="en";
+}
+function render(){
+  document.documentElement.lang=lang;
+  var nav="",html="";
+  DATA.forEach(function(c){
+    nav+='<li><a href="#'+c.id+'" data-id="'+c.id+'">'+c[lang]+'</a></li>';
+    html+='<section id="'+c.id+'"><h2>'+c[lang]+'</h2>';
+    c.items.forEach(function(i){
+      var d=lang==="pt"?i.dpt:i.den;
+      html+='<div class="item"><div class="row"><span class="name">'+i[lang]+'</span><span class="dots"></span><span class="price">'+i.p+' €</span></div>'+(d?'<p class="desc">'+d+'</p>':'')+'</div>';
+    });
+    html+='</section>';
+  });
+  document.getElementById("nav").innerHTML=nav;
+  document.getElementById("menu").innerHTML=html;
+  document.getElementById("allergy").textContent=TXT[lang].allergy;
+  document.getElementById("demo").textContent=TXT[lang].demo;
+  document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===lang)});
+  watch();
+}
+function watch(){
+  if(!("IntersectionObserver" in window))return;
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        document.querySelectorAll("nav a").forEach(function(a){a.classList.toggle("on",a.dataset.id===e.target.id)});
+      }
+    });
+  },{rootMargin:"-25% 0px -65% 0px"});
+  document.querySelectorAll("section").forEach(function(s){io.observe(s)});
+}
+document.querySelector(".lang").addEventListener("click",function(e){
+  var l=e.target.dataset&&e.target.dataset.l;
+  if(!l)return;
+  lang=l;
+  try{localStorage.setItem("lang",l)}catch(x){}
+  render();
+});
+render();
+</script>
+</body>
+</html>
