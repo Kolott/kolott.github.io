@@ -142,6 +142,33 @@ h2::after{display:none}
 .social a:hover{transform:translateY(-2px)}
 @media (max-width:380px){h1{font-size:1.7rem}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+.info{position:relative;justify-content:space-between}
+.info .open{display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 14px 0 16px;border-radius:999px;background:var(--chip);color:var(--ink);font:inherit;font-size:.9rem;font-weight:600;border:1px solid var(--line);cursor:pointer;transition:border-color .2s}
+.info .open:hover{border-color:var(--accent)}
+.info .open::before{display:none}
+.info .open::after{content:'';width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);margin-left:2px;transition:transform .2s}
+.info .open[aria-expanded='true']::after{transform:rotate(225deg) translateY(-2px)}
+.dot{flex:none;width:9px;height:9px;border-radius:50%;background:#34D399;box-shadow:0 0 0 3px rgba(52,211,153,.18),0 0 10px rgba(52,211,153,.7)}
+.dot.off{background:#FF5C61;box-shadow:0 0 0 3px rgba(255,92,97,.18),0 0 10px rgba(255,92,97,.7)}
+.hours{position:absolute;left:0;top:calc(100% + 8px);z-index:25;min-width:240px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 12px 32px rgba(0,0,0,.45)}
+.hours[hidden]{display:none}
+.hours p{display:flex;justify-content:space-between;gap:24px;margin:0;padding:9px 12px;border-radius:8px;font-size:.92rem}
+.hours p b{font-weight:600}
+.hours p time{color:var(--muted);font-variant-numeric:tabular-nums}
+.hours p.today{background:var(--chip)}
+.hours p.today b,.hours p.today time{color:var(--ink);font-weight:700}
+footer #allergy,footer #demo{text-align:center}
+h1{font-size:1.75rem}
+h2{font-size:1.3rem}
+.promo .row .name{font-size:1rem}
+@media (max-width:380px){h1{font-size:1.5rem}}
+h1{font-size:1.9rem}
+h2{font-size:1.42rem}
+.promo .row .name{font-size:1.04rem}
+nav ul{padding:8px 20px;gap:8px}
+nav a{padding:9px 16px;font-size:.98rem}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
+@media (max-width:380px){h1{font-size:1.65rem}}
 </style>
 </head>
 <body>
@@ -210,10 +237,10 @@ var DATA=[
   {pt:"Vinho verde (copo)",en:"Vinho verde (glass)",p:"2,50"}]}
 ];
 var TXT={
- pt:{allergy:"Informe-nos sobre alergias ou intolerâncias.",demo:"Menu de exemplo com preços fictícios.",promo:"Promoções",dish:"Prato do dia, só hoje",hours:"Aberto hoje 08:00–20:00",map:"Como chegar",veg:"Vegetariano",nw:"Novo",fav:"Favorito",rev:"Deixe-nos uma avaliação no Google Maps"},
- en:{allergy:"Tell us about any allergies or intolerances.",demo:"Sample menu with fictional prices.",promo:"Offers",dish:"Dish of the day, today only",hours:"Open today 08:00–20:00",map:"Directions",veg:"Vegetarian",nw:"New",fav:"Favourite",rev:"Leave us a review on Google Maps"},
- es:{allergy:"Díganos si tiene alergias o intolerancias.",demo:"Menú de ejemplo con precios ficticios.",promo:"Promociones",dish:"Plato del día, solo hoy",hours:"Abierto hoy 08:00–20:00",map:"Cómo llegar",veg:"Vegetariano",nw:"Nuevo",fav:"Favorito",rev:"Déjenos una reseña en Google Maps"},
- fr:{allergy:"Dites-nous si vous avez des allergies ou des intolérances.",demo:"Menu d’exemple avec des prix fictifs.",promo:"Offres",dish:"Plat du jour, aujourd’hui seulement",hours:"Ouvert aujourd’hui 08:00–20:00",map:"Itinéraire",veg:"Végétarien",nw:"Nouveau",fav:"Coup de cœur",rev:"Laissez-nous un avis sur Google Maps"}
+ pt:{allergy:"Informe-nos sobre alergias ou intolerâncias.",demo:"Menu de exemplo com preços fictícios.",promo:"Promoções",dish:"Prato do dia, só hoje",hours:"Aberto hoje 08:00–20:00",map:"Como chegar",veg:"Vegetariano",nw:"Novo",fav:"Favorito",rev:"Deixe-nos uma avaliação no Google Maps",open:"Aberto hoje",closed:"Fechado",opens:"Abre",tmr:"amanhã",closedDay:"Fechado"},
+ en:{allergy:"Tell us about any allergies or intolerances.",demo:"Sample menu with fictional prices.",promo:"Offers",dish:"Dish of the day, today only",hours:"Open today 08:00–20:00",map:"Directions",veg:"Vegetarian",nw:"New",fav:"Favourite",rev:"Leave us a review on Google Maps",open:"Open today",closed:"Closed",opens:"Opens",tmr:"tomorrow",closedDay:"Closed"},
+ es:{allergy:"Díganos si tiene alergias o intolerancias.",demo:"Menú de ejemplo con precios ficticios.",promo:"Promociones",dish:"Plato del día, solo hoy",hours:"Abierto hoy 08:00–20:00",map:"Cómo llegar",veg:"Vegetariano",nw:"Nuevo",fav:"Favorito",rev:"Déjenos una reseña en Google Maps",open:"Abierto hoy",closed:"Cerrado",opens:"Abre",tmr:"mañana",closedDay:"Cerrado"},
+ fr:{allergy:"Dites-nous si vous avez des allergies ou des intolérances.",demo:"Menu d’exemple avec des prix fictifs.",promo:"Offres",dish:"Plat du jour, aujourd’hui seulement",hours:"Ouvert aujourd’hui 08:00–20:00",map:"Itinéraire",veg:"Végétarien",nw:"Nouveau",fav:"Coup de cœur",rev:"Laissez-nous un avis sur Google Maps",open:"Ouvert aujourd’hui",closed:"Fermé",opens:"Ouvre",tmr:"demain",closedDay:"Fermé"}
 };
 var VENUE={instagram:'https://www.instagram.com/',facebook:'https://www.facebook.com/',whatsapp:'https://wa.me/'};
 var LABEL={instagram:'Instagram',facebook:'Facebook',whatsapp:'WhatsApp'};
@@ -229,9 +256,53 @@ function contactHtml(){
   if(CONTACT.phone)h+=`<a href='tel:${CONTACT.phone.split(' ').join('')}'>${CONTACT.phone}</a>`;
   return h;
 }
-function infoHtml(){
-  return `<span class='open'>${TXT[lang].hours}</span><a class='review' id='review' href='https://www.google.com/maps/search/?api=1&query=Figueira+da+Foz' target='_blank' rel='noopener' title='${TXT[lang].rev}' aria-label='${TXT[lang].rev}'><svg viewBox='0 0 24 24' width='20' height='20' aria-hidden='true'><path d='M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z' fill='currentColor'/><path class='st' d='M12 5.8l1.15 2.5 2.7.3-2 1.85.55 2.7L12 11.7l-2.4 1.45.55-2.7-2-1.85 2.7-.3z'/></svg></a>`;
+function reviewHtml(){
+  return `<a class='review' id='review' href='https://www.google.com/maps/search/?api=1&query=Figueira+da+Foz' target='_blank' rel='noopener' title='${TXT[lang].rev}' aria-label='${TXT[lang].rev}'><svg viewBox='0 0 24 24' width='20' height='20' aria-hidden='true'><path d='M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z' fill='currentColor'/><path class='st' d='M12 5.8l1.15 2.5 2.7.3-2 1.85.55 2.7L12 11.7l-2.4 1.45.55-2.7-2-1.85 2.7-.3z'/></svg></a>`;
 }
+var SCHED=[['09:00','18:00'],['08:00','20:00'],['08:00','20:00'],['08:00','20:00'],['08:00','20:00'],['08:00','20:00'],['09:00','22:00']];
+var DAYN={
+ pt:['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'],
+ en:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
+ es:['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'],
+ fr:['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi']
+};
+function mins(t){var a=t.split(':');return (+a[0])*60+(+a[1]);}
+function lisbonNow(){
+  try{
+    var o={};
+    new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Lisbon',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()).forEach(function(x){o[x.type]=x.value;});
+    return {d:{Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[o.weekday],m:(+o.hour%24)*60+(+o.minute)};
+  }catch(e){var n=new Date();return {d:n.getDay(),m:n.getHours()*60+n.getMinutes()};}
+}
+function hoursInfo(){
+  var n=lisbonNow(),t=SCHED[n.d];
+  if(t&&n.m>=mins(t[0])&&n.m<mins(t[1]))return {open:true,label:TXT[lang].open+' '+t[0]+'–'+t[1]};
+  var when='';
+  for(var k=0;k<8;k++){
+    var d=(n.d+k)%7,x=SCHED[d];
+    if(!x||(k===0&&n.m>=mins(x[0])))continue;
+    when=(k===0?'':(k===1?TXT[lang].tmr:DAYN[lang][d])+' ')+x[0];break;
+  }
+  return {open:false,label:TXT[lang].closed+(when?' · '+TXT[lang].opens+' '+when:'')};
+}
+function infoHtml(){
+  var h=hoursInfo(),n=lisbonNow(),rows='';
+  [1,2,3,4,5,6,0].forEach(function(d){
+    var x=SCHED[d];
+    rows+=`<p class='${d===n.d?'today':''}'><b>${DAYN[lang][d]}</b><time>${x?x[0]+'–'+x[1]:TXT[lang].closedDay}</time></p>`;
+  });
+  return `<button type='button' class='open' id='hoursBtn' aria-expanded='false' aria-controls='hoursMenu'><i class='dot${h.open?'':' off'}'></i>${h.label}</button>`+reviewHtml()+`<div class='hours' id='hoursMenu' hidden>${rows}</div>`;
+}
+document.addEventListener('click',function(e){
+  var m=document.getElementById('hoursMenu'),b=document.getElementById('hoursBtn');
+  if(!m||!b)return;
+  if(e.target.closest('#hoursBtn')){var o=m.hidden;m.hidden=!o;b.setAttribute('aria-expanded',o?'true':'false');}
+  else if(!e.target.closest('#hoursMenu')){m.hidden=true;b.setAttribute('aria-expanded','false');}
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){var m=document.getElementById('hoursMenu'),b=document.getElementById('hoursBtn');if(m&&b){m.hidden=true;b.setAttribute('aria-expanded','false');}}
+});
+setInterval(function(){var m=document.getElementById('hoursMenu'),i=document.getElementById('info');if(m&&m.hidden&&i)i.innerHTML=infoHtml();},60000);
 function tagsHtml(i){
   var h='';
   if(i.t)i.t.forEach(function(k){h+=`<span class='tag ${k}'>${TXT[lang][k]}</span>`;});
